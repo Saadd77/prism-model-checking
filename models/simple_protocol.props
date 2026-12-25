@@ -1,0 +1,17 @@
+// ---- Property constant (for bounded properties) ----
+const int k; // number of steps for bounded reachability
+
+// phi1: almost surely a message is eventually received (liveness)
+P>=1 [ (true) U (s=3) ]
+
+// phi2 (unbounded): probability to eventually reach s=3
+P=? [ (true) U (s=3) ]
+
+// phi2_bounded: probability to reach s=3 within k steps
+P=? [ (true) U<=k (s=3) ]
+
+// phi3 (no-failure path): probability to reach s=3 without ever visiting s=2
+P=? [ !(s=2) U (s=3) ]
+
+// phi3_bounded: same as phi3 but within k steps
+P=? [ !(s=2) U<=k (s=3) ]

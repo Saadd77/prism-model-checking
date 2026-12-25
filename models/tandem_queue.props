@@ -1,0 +1,10 @@
+R{"customers"} = ? [ I = T ]
+
+R{"q1_size"}   = ? [ I = T ]
+
+R{"q2_size"}   = ? [ I = T ]
+
+P=? [ (true) U[0,T] ( (q1 = N1) & (q2 = N2) ) ]
+
+P=? [ (true) U[0,T] (q1 = N1) ]
+

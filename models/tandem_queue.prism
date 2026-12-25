@@ -1,0 +1,41 @@
+ctmc
+
+// ---- Parameters (constants) ----
+const int    N1;        // capacity of queue 1 (>=1)
+const int    N2;        // capacity of queue 2 (>=1)
+const double lambda;    // arrival rate into q1
+const double mu1;       // service rate at q1
+const double mu2;       // service rate at q2
+const double T;
+
+module Tandem
+  q1 : [0..N1] init 0;
+  q2 : [0..N2] init 0;
+
+  // arrivals to q1 (if space)
+  [arrive]  q1 < N1 -> lambda : (q1' = q1 + 1);
+
+  // service at station 1 (if someone in q1 and space in q2)
+  [serve1]  q1 > 0 & q2 < N2 -> mu1 : (q1' = q1 - 1) & (q2' = q2 + 1);
+
+  // service at station 2 (if someone in q2)
+  [serve2]  q2 > 0 -> mu2 : (q2' = q2 - 1);
+endmodule
+
+// ---------- STATE REWARDS ----------
+rewards "q1_size"     // instantaneous # in Q1
+  true : q1;
+endrewards
+
+rewards "q2_size"     // instantaneous # in Q2
+  true : q2;
+endrewards
+
+rewards "customers"   // instantaneous total # in system
+  true : q1 + q2;
+endrewards
+
+// ---------- TRANSITION REWARDS ----------
+rewards "done"        // +1 per completion at station 2
+  [serve2] true : 1;
+endrewards
